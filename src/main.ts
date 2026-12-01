@@ -1510,6 +1510,13 @@ async function start() {
 
 start().catch(err => {
   console.error('Failed to start:', err);
-  document.body.innerHTML = `<div style="color:#ff3355;font-family:monospace;padding:40px">
-    Failed to initialize renderer. This game needs WebGPU or WebGL2.<br/><br/>${err}</div>`;
+  const box = document.createElement('div');
+  box.style.cssText = 'color:#ff3355;font-family:monospace;padding:40px';
+  box.append(
+    'Failed to initialize renderer. This game needs WebGPU or WebGL2.',
+    document.createElement('br'),
+    document.createElement('br'),
+    String(err), // text node: never parsed as HTML
+  );
+  document.body.replaceChildren(box);
 });
